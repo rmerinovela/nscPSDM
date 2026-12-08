@@ -26,7 +26,6 @@ for gm in range(150):
     for floor in range(1,nt+1): 
         op.model('basic', '-ndm', 2, '-ndf', 3) 
         
-        op.model('basic', '-ndm', 2, '-ndf', 3) 
 
         nodefix = 1
         nodefree = 2
