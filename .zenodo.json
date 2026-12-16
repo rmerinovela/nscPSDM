@@ -1,0 +1,41 @@
+{
+  "title": "nscPSDM: floor demand parameters and data aggregation for numerical seismic loss assessment of acceleration-sensitive nonstructural components",
+  "upload_type": "software",
+  "description": "<p>Code, models and results supporting the paper \"Sufficiency of floor demand parameters with respect to the supporting structure in numerical seismic loss assessment of acceleration-sensitive nonstructural components\", by Roberto J. Merino, Roberto Gentile and Carmine Galasso (Earthquake Spectra, under review). This release freezes the version used for the revised manuscript.</p><ul><li><code>PSDM_Test_&lt;arch&gt;_PFA.ipynb</code>: one notebook per archetype suspended piping system and direction, with the cloud-analysis data, the story-level, building-level and generic probabilistic seismic demand models for PFA, SaF(Ta) and SaF,avg, the collapse model, the expected annual loss and the fragility functions.</li><li><code>Plot_Summary.ipynb</code>, <code>Summary.ipynb</code>, <code>ds_breakdown.py</code>: the summary figures of the paper and the expected annual loss by damage state.</li><li><code>Hysteresis/</code>: comparison of the Pinching4 restraint models with the cyclic tests (Figure 2 and the response figures).</li><li>OpenSees models of the archetypes and of the four RC frames, the ground-motion records, and the results (EAL, R2, fragility parameters).</li></ul><p>The equivalent SDOF systems follow the reduced-order model pipeROM (<a href=\"https://doi.org/10.5281/zenodo.23322178\">10.5281/zenodo.23322178</a>). The analyses require OpenSees (OpenSeesPy), which is not included and is distributed under its own license.</p>",
+  "creators": [
+    {
+      "name": "Merino, Roberto J.",
+      "affiliation": "University College London; City St George's, University of London",
+      "orcid": "0000-0002-1116-468X"
+    },
+    {
+      "name": "Gentile, Roberto",
+      "affiliation": "University College London",
+      "orcid": "0000-0002-7682-4490"
+    },
+    {
+      "name": "Galasso, Carmine",
+      "affiliation": "University College London",
+      "orcid": "0000-0001-5445-4911"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "nonstructural components",
+    "suspended piping systems",
+    "probabilistic seismic demand models",
+    "floor response spectra",
+    "sufficiency",
+    "cloud analysis",
+    "seismic loss assessment",
+    "OpenSees"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23322178",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

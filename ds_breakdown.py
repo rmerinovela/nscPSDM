@@ -4,8 +4,8 @@ For every archetype-direction and floor, the EAL is split into the contributions
 whose sum is the EAL of the paper:
   - benchmark (direct counting of the NLTHA results, EALreal in Functions.ipynb);
   - story-level PSDM with EDPfloor = PFA, SaF(Ta), SaF,avg (EALCalc; columns 1-3 of EAL_<arch>.txt);
-  - FEMA P-58 (EALCalc_FEMA in PSDM_Test_M01y_PFA.ipynb; two damage states: DS3 = loss of lateral
-    restraint capacity, collapse).
+  - FEMA P-58 (EALCalc_FEMA in PSDM_Test_M01y_PFA.ipynb; one damage state: loss of lateral restraint
+    capacity = NSC collapse of the paper, replacement cost).
 The PSDMs and collapse models are refitted with the code of the notebooks; every total is checked against
 EAL_<arch>.txt and EAL_FEMA.txt before it is used.
 Inputs: EDP_cache/EDPa_<arch>.npz (python cache_edp.py), RCFrames floor spectra, PSDM_Test_<arch>_PFA.ipynb
@@ -105,10 +105,12 @@ def eal_real_parts(EDPa, Dy):
 
 
 def eal_fema_parts(pfa):
-    """EALCalc_FEMA split: P1 (loss of lateral restraint, median 1.5 g) -> DLR 0.7, P2 (collapse, 2.25 g) -> 1."""
-    P2 = lognorm.cdf(pfa, 0.4, scale=2.25)
-    P1 = lognorm.cdf(pfa, 0.4, scale=1.50) - P2
-    return [0.0, 0.0, LAMBDA_I*np.sum(P1)*DLR[3], LAMBDA_I*np.sum(P2)*DLR[4]]
+    """EALCalc_FEMA: one damage state. FEMA P-58 loss of lateral restraint capacity (median PFA 1.5 g, beta 0.4) is
+    the state the paper calls NSC collapse, so it takes the replacement cost (DLR 1); FEMA's second state (the
+    pipe falls, 2.25 g) lies beyond it and adds no loss. Until 2026-12-09: restraint loss -> DLR 0.7 (as DS3),
+    2.25 g -> 1 (backup_paper_rule_2026-12-08/before_fema_1DS_2026-12-09)."""
+    P1 = lognorm.cdf(pfa, 0.4, scale=1.50)
+    return [0.0, 0.0, 0.0, LAMBDA_I*np.sum(P1)*DLR[4]]
 
 
 if __name__ == '__main__':
