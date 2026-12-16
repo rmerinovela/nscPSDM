@@ -1,6 +1,10 @@
 # Sufficiency of floor demand parameters with respect to the supporting structure in numerical seismic loss assessment of acceleration-sensitive nonstructural components
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25298061.svg)](https://doi.org/10.5281/zenodo.25298061)
+
 Code, models and results for the paper by R. J. Merino, R. Gentile and C. Galasso (Earthquake Spectra, under review).
+
+Archived on Zenodo: [10.5281/zenodo.25298061](https://doi.org/10.5281/zenodo.25298061) (all versions); the version used for the revised manuscript is v1.0.0, [10.5281/zenodo.25298062](https://doi.org/10.5281/zenodo.25298062).
 
 ## Contents
 
